@@ -1,0 +1,32 @@
+"""
+COPY THIS CODE TO A NEW CELL IN YOUR NOTEBOOK
+(Add it after your training cell)
+"""
+
+# ============================================
+# SAVE THE TRAINED MODEL
+# ============================================
+
+# Save model weights only (recommended)
+torch.save(model.state_dict(), 'alexnet_mnist.pth')
+print("✓ Model weights saved as 'alexnet_mnist.pth'")
+
+# Save complete model (architecture + weights)
+torch.save(model, 'alexnet_mnist_full.pth')
+print("✓ Complete model saved as 'alexnet_mnist_full.pth'")
+
+# Save optimizer state (optional - for resuming training)
+torch.save({
+    'model_state_dict': model.state_dict(),
+    'optimizer_state_dict': optimizer.state_dict(),
+    'epoch': epochs,
+    'accuracy': accuracy
+}, 'alexnet_mnist_checkpoint.pth')
+print("✓ Checkpoint saved as 'alexnet_mnist_checkpoint.pth'")
+
+print("\n" + "="*50)
+print("MODEL SAVED SUCCESSFULLY!")
+print("="*50)
+print("You can now use 'test_model.py' to test on any image:")
+print("  python test_model.py your_image.png")
+print("="*50)
